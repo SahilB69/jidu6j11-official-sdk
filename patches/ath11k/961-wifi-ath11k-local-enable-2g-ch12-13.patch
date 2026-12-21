@@ -1,0 +1,17 @@
+From: Local Test <local@localhost>
+Subject: [PATCH] LOCAL TEST ONLY: wifi: ath11k: widen 2.4 GHz rule to 2482 MHz (ch 12-13)
+
+---
+--- a/drivers/net/wireless/ath/ath11k/reg.c
++++ b/drivers/net/wireless/ath/ath11k/reg.c
+@@ -608,7 +608,9 @@ ath11k_reg_build_regd(struct ath11k_base
+ 
+ 		ath11k_reg_update_rule(new_regd->reg_rules + i,
+ 				       reg_rule->start_freq,
+-				       reg_rule->end_freq, max_bw,
++				       (reg_rule->start_freq == 2402 &&
++					reg_rule->end_freq == 2472) ?
++				       2482 : reg_rule->end_freq, max_bw,
+ 				       reg_rule->ant_gain, reg_rule->reg_power,
+ 				       reg_rule->psd_eirp, flags);
+ 

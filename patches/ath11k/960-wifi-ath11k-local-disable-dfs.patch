@@ -1,0 +1,18 @@
+From: Local Test <local@localhost>
+Subject: [PATCH] LOCAL TEST ONLY: wifi: ath11k: disable DFS flag mapping
+
+Do not upstream or ship in releases. Strips NL80211_RRF_DFS in
+ath11k_map_fw_reg_flags() for local testing only.
+---
+--- a/drivers/net/wireless/ath/ath11k/reg.c
++++ b/drivers/net/wireless/ath/ath11k/reg.c
+@@ -323,9 +323,6 @@ static u32 ath11k_map_fw_reg_flags(u16 r
+ 	if (reg_flags & REGULATORY_CHAN_NO_IR)
+ 		flags = NL80211_RRF_NO_IR;
+ 
+-	if (reg_flags & REGULATORY_CHAN_RADAR)
+-		flags |= NL80211_RRF_DFS;
+-
+ 	if (reg_flags & REGULATORY_CHAN_NO_OFDM)
+ 		flags |= NL80211_RRF_NO_OFDM;
+ 
