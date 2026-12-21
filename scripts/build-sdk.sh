@@ -46,7 +46,6 @@ sed -i -E 's/^(PKG_RELEASE:=)([0-9]+)$/\1\200/' feeds/base/firmware/ipq-wifi/Mak
 echo "::endgroup::"
 
 echo "::group::Configure & compile mac80211 + ipq-wifi"
-make defconfig >/dev/null
 cat >> .config <<'EOF'
 CONFIG_CCACHE=y
 CONFIG_PACKAGE_kmod-ath11k=m
