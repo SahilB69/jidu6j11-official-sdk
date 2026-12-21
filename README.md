@@ -15,7 +15,7 @@ Lightweight OpenWrt SDK build providing patched `ath11k` (`957`–`961`) and 30 
 > **Note:** Kernel `Image` / in-tree driver patches (`ARM64_ERRATUM_858921`, `qcom_ppe` EDMA fixes) cannot be shipped via SDK packages — use [`jidu6j11-openwrt`](https://github.com/SahilB69/jidu6j11-openwrt) if you want full images with those included.
 
 ## Installing on an official OpenWrt snapshot
-Replace `<sku>` with your model (`6111`, `6411`, `6611`, `6711`, `6811`, or `6911`):
+Run this directly on the router (it auto-detects your SKU from `/tmp/sysinfo/board_name`):
 
 ```sh
 apk add --allow-untrusted \
@@ -23,7 +23,7 @@ apk add --allow-untrusted \
   --upgrade \
   kmod-ath11k kmod-ath11k-ahb kmod-ath11k-pci \
   kmod-mac80211 kmod-cfg80211 kmod-qcom-qmi-helpers \
-  ipq-wifi-jiorouter_ax6000-jidu<sku>
+  "ipq-wifi-$(cat /tmp/sysinfo/board_name | tr , _)"
 reboot
 ```
 
