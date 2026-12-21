@@ -20,6 +20,12 @@ curl -fL -o "$WORK/$sdk_tar" "$SDK_BASE_URL/$sdk_tar"
 tar --zstd -xf "$WORK/$sdk_tar" -C "$WORK"
 rm -f "$WORK/$sdk_tar"
 SDK_DIR="$(find "$WORK" -maxdepth 1 -type d -name 'openwrt-sdk-*' | head -n1)"
+mkdir -p "$ROOT/cache/dl" "$ROOT/cache/ccache"
+cp -rn "$SDK_DIR/dl/." "$ROOT/cache/dl/" 2>/dev/null || true
+rm -rf "$SDK_DIR/dl" "$SDK_DIR/.ccache"
+ln -sfn "$ROOT/cache/dl" "$SDK_DIR/dl"
+ln -sfn "$ROOT/cache/ccache" "$SDK_DIR/.ccache"
+echo "max_size = 1.5G" > "$ROOT/cache/ccache/ccache.conf"
 echo "::endgroup::"
 
 cd "$SDK_DIR"
@@ -42,6 +48,7 @@ echo "::endgroup::"
 echo "::group::Configure & compile mac80211 + ipq-wifi"
 make defconfig >/dev/null
 cat >> .config <<'EOF'
+CONFIG_CCACHE=y
 CONFIG_PACKAGE_kmod-ath11k=m
 CONFIG_PACKAGE_kmod-ath11k-ahb=m
 CONFIG_PACKAGE_kmod-ath11k-pci=m

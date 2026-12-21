@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "0 */6 * * *" # every 6 hours, rebuilds only when official snapshot vermagic changes
+    - cron: "*/15 * * * *" # poll every 15m; builds only when official SDK vermagic changes
 
 permissions:
   contents: write
@@ -54,7 +54,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential clang flex bison g++ gawk gettext git \
             libncurses-dev libssl-dev python3-setuptools python3-pyelftools rsync swig \
-            unzip zlib1g-dev file wget libelf-dev zstd
+            unzip zlib1g-dev file wget libelf-dev zstd ccache
+
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            cache/dl
+            cache/ccache
+          key: sdk-cache-${{ github.run_id }}
+          restore-keys: sdk-cache-
 
       - name: Build SDK overlay packages
         run: bash scripts/build-sdk.sh
